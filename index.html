@@ -16,20 +16,25 @@ body:before{content:"";position:fixed;top:-100px;left:50%;transform:translateX(-
 .header h1 span{color:#00ccff}
 .header p{font-size:.7rem;color:#8a99ad;letter-spacing:3px;margin-top:7px}
 .container{width:100%;max-width:420px;position:relative}
-.card{background:rgba(18,24,33,.9);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:24px;box-shadow:0 20px 40px #0009;margin-bottom:18px}
+.card{background:rgba(18,24,33,.92);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:24px;box-shadow:0 20px 40px #0009;margin-bottom:18px}
 h2{font-size:1.2rem;margin-bottom:8px}
 .sub{font-size:.8rem;color:#94a3b8;line-height:1.6;margin-bottom:20px}
 .step{display:flex;justify-content:space-between;color:#64748b;font-size:.65rem;font-weight:700;border-bottom:1px solid #ffffff16;padding-bottom:15px;margin-bottom:22px}
 .step span.active{color:#00ccff}
 .input{width:100%;padding:15px;background:#ffffff08;border:1px solid #ffffff20;border-radius:11px;color:white;margin-bottom:13px;outline:none;font-size:.9rem}
 .input:focus{border-color:#00ccff}
-.btn{width:100%;padding:15px;border:0;border-radius:11px;background:linear-gradient(135deg,#00ccff,#0088ff);color:#071019;font-size:.9rem;font-weight:800;cursor:pointer;margin-top:8px}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.option{display:block;padding:16px;border:1px solid #ffffff20;border-radius:12px;margin:12px 0;cursor:pointer;color:#e2e8f0}
-.option input{margin-right:10px;accent-color:#00ccff}
+.btn{width:100%;padding:15px;border:0;border-radius:11px;background:linear-gradient(135deg,#00ccff,#0088ff);color:#071019;font-size:.9rem;font-weight:800;cursor:pointer;margin-top:8px;transition:.2s}
+.btn:active{transform:scale(.98)}
+.option{display:flex;align-items:center;gap:13px;padding:17px;border:1px solid #ffffff20;border-radius:13px;margin:12px 0;cursor:pointer;transition:.25s;background:#ffffff05}
+.option:hover{border-color:#00ccff88;background:#00ccff0c}
+.option.selected{border-color:#00ccff;background:linear-gradient(120deg,#00ccff18,#0088ff0b);box-shadow:0 0 18px #00ccff16}
+.option input{accent-color:#00ccff;width:18px;height:18px}
+.option-icon{font-size:1.45rem}
+.option-text strong{display:block;font-size:.9rem}
+.option-text small{display:block;color:#8492a6;font-size:.7rem;margin-top:4px}
 .qr-section{background:white;width:190px;height:190px;margin:18px auto;padding:10px;border-radius:15px}
 .qr-section img{width:100%;height:100%;object-fit:cover;border-radius:8px}
-.file{width:100%;padding:12px;border:1px dashed #00ccff66;border-radius:10px;color:#00ccff;margin:12px 0}
+.file{width:100%;padding:13px;border:1px dashed #00ccff77;border-radius:10px;color:#00ccff;margin:12px 0;font-size:.78rem}
 .notice{background:#00ccff0c;border-left:3px solid #00ccff;padding:12px;border-radius:5px;font-size:.75rem;color:#cbd5e1;line-height:1.6;margin:15px 0}
 .status{padding:13px;border-radius:10px;background:#f59e0b18;color:#fbbf24;font-weight:800;font-size:.85rem;text-align:center;margin:15px 0}
 .hidden{display:none!important}
@@ -41,7 +46,9 @@ h2{font-size:1.2rem;margin-bottom:8px}
 .info td{padding:12px;border-bottom:1px solid #ffffff12}
 .info td:first-child{color:#94a3b8}
 .info td:last-child{text-align:right;word-break:break-all;font-weight:700}
-.timer{font-size:1.4rem;color:#10b981;font-weight:800;text-align:center;margin:12px}
+.timer-box{background:#ffffff08;border:1px solid #ffffff15;border-radius:13px;padding:17px;margin-top:18px;text-align:center}
+.timer-title{font-size:.68rem;color:#94a3b8;letter-spacing:1px;font-weight:700}
+.timer{font-size:1.45rem;color:#10b981;font-weight:800;text-align:center;margin:12px 0;font-family:monospace}
 .small{font-size:.68rem;color:#64748b;text-align:center;line-height:1.6;margin-top:18px}
 .back{background:transparent;color:#94a3b8;border:0;cursor:pointer;margin-bottom:18px}
 </style>
@@ -55,7 +62,6 @@ h2{font-size:1.2rem;margin-bottom:8px}
 
 <div class="container">
 
-<!-- STEP 1 -->
 <section class="card" id="screen1">
 <div class="step"><span class="active">01 UID</span><span>02 REASON</span><span>03 REVIEW</span></div>
 <h2>Enter Free Fire UID</h2>
@@ -64,88 +70,113 @@ h2{font-size:1.2rem;margin-bottom:8px}
 <button class="btn" onclick="nextStep(1)">CONTINUE →</button>
 </section>
 
-<!-- STEP 2 -->
 <section class="card hidden" id="screen2">
 <button class="back" onclick="showScreen(1)">← Back</button>
 <div class="step"><span class="active">01 UID</span><span class="active">02 REASON</span><span>03 REVIEW</span></div>
 <h2>Select Request Reason</h2>
-<p class="sub">अपनी समस्या का सही कारण चुनें।</p>
-<label class="option"><input type="radio" name="reason" value="Hack"> Hack</label>
-<label class="option"><input type="radio" name="reason" value="Glitch"> Glitch</label>
+<p class="sub">अपनी समस्या के अनुसार एक विकल्प चुनें।</p>
+
+<label class="option" id="hackOption">
+<input type="radio" name="reason" value="Hack" onchange="selectReason()">
+<span class="option-icon">🛡️</span>
+<span class="option-text"><strong>Hack Related</strong><small>Account restriction related to hacking activity</small></span>
+</label>
+
+<label class="option" id="glitchOption">
+<input type="radio" name="reason" value="Glitch" onchange="selectReason()">
+<span class="option-icon">⚡</span>
+<span class="option-text"><strong>Glitch / Technical Issue</strong><small>Technical issue or unexpected account restriction</small></span>
+</label>
+
 <button class="btn" onclick="nextStep(2)">CONTINUE →</button>
 </section>
 
-<!-- STEP 3 -->
 <section class="card hidden" id="screen3">
 <button class="back" onclick="showScreen(2)">← Back</button>
 <div class="step"><span class="active">01 UID</span><span class="active">02 REASON</span><span class="active">03 REVIEW</span></div>
 <h2>Review Your Request</h2>
-<p class="sub">सबमिट करने से पहले जानकारी जाँच लें।</p>
+<p class="sub">अपनी जानकारी एक बार जाँच लें।</p>
 <table class="info">
 <tr><td>Free Fire UID</td><td id="reviewUID">-</td></tr>
 <tr><td>Reason</td><td id="reviewReason">-</td></tr>
 </table>
-<div class="notice">यह केवल एक request submission portal है। इससे Garena के सिस्टम में सीधे कोई बदलाव नहीं होता और अनबैन की गारंटी नहीं है।</div>
-<button class="btn" onclick="nextStep(3)">CONTINUE TO PAYMENT →</button>
+<div class="notice">आपकी रिक्वेस्ट सबमिट होने के बाद उसकी समीक्षा की जाएगी। पेमेंट की पुष्टि के बाद प्रक्रिया शुरू होगी। 15 दिनों के भीतर अपडेट मिलने की अपेक्षा है। अनबैन का निर्णय Garena के अधिकार में है।</div>
+<button class="btn" onclick="nextStep(3)">CONTINUE →</button>
 </section>
 
-<!-- STEP 4 -->
 <section class="card hidden" id="screen4">
 <button class="back" onclick="showScreen(3)">← Back</button>
-<h2>Payment Details</h2>
-<p class="sub">यदि इस सेवा के लिए कोई वैध शुल्क लागू है, तो भुगतान से पहले उसकी जानकारी और शर्तें स्पष्ट रूप से जाँच लें।</p>
-
-<div class="notice">QR कोड नीचे दिया गया है। भुगतान तभी करें जब आपको शुल्क, सेवा देने वाले व्यक्ति/संस्था और refund policy की पूरी जानकारी हो।</div>
+<h2>Payment Proof Upload</h2>
+<p class="sub">पेमेंट करने के बाद उसका स्क्रीनशॉट अपलोड करें।</p>
 
 <div class="qr-section">
 <img src="qr.jpg.jpeg" id="qr-img" alt="UPI QR Code">
 </div>
 
-<p class="sub" style="text-align:center">Payment proof (optional)</p>
-<input type="file" id="payment-screenshot" class="file" accept="image/*">
+<p class="sub" style="text-align:center;margin-bottom:8px">Upload Payment Screenshot *</p>
+<input type="file" id="payment-screenshot" class="file" accept="image/*" required>
+<p id="fileName" class="sub" style="margin:0 0 10px;text-align:center">No file selected</p>
+
+<div class="notice">स्क्रीनशॉट जमा होने के बाद पेमेंट की वास्तविक पुष्टि की जाएगी। केवल स्क्रीनशॉट अपलोड करने से पेमेंट Verified नहीं माना जाएगा।</div>
 <button class="btn" onclick="submitRequest()">SUBMIT REQUEST</button>
 </section>
 
-<!-- STEP 5 -->
 <section class="card hidden" id="screen5">
 <div class="success-icon">✓</div>
 <h2 style="text-align:center">Request Submitted</h2>
-<p class="sub" style="text-align:center">आपकी request प्राप्त हो गई है। यह अभी review के लिए pending है।</p>
-<div class="status">PENDING REVIEW</div>
+<p class="sub" style="text-align:center">आपकी रिक्वेस्ट सफलतापूर्वक जमा हो गई है।</p>
+<div class="status">PAYMENT: PENDING VERIFICATION</div>
 <table class="info">
 <tr><td>Request ID</td><td id="requestID">-</td></tr>
 <tr><td>UID</td><td id="finalUID">-</td></tr>
 <tr><td>Reason</td><td id="finalReason">-</td></tr>
-<tr><td>Payment Proof</td><td id="proofStatus">Not uploaded</td></tr>
+<tr><td>Payment Proof</td><td id="proofStatus">Uploaded</td></tr>
 </table>
-<div class="notice">आपकी request की जाँच किसी अधिकृत व्यक्ति द्वारा की जानी बाकी है। यह पेज भुगतान या Garena द्वारा अनबैन होने की पुष्टि नहीं करता।</div>
+
+<div class="notice">पेमेंट की पुष्टि होने के बाद आपकी रिक्वेस्ट की प्रक्रिया शुरू होगी। 15 दिनों के भीतर अपडेट मिलने की अपेक्षा है।</div>
+
 <div class="timer-box">
-<p class="sub" style="text-align:center;margin:0">15-minute local reminder</p>
-<div class="timer" id="timer">15:00</div>
+<div class="timer-title">15-DAY REQUEST COUNTDOWN</div>
+<div class="timer" id="timer">WAITING FOR PAYMENT CONFIRMATION</div>
+<p class="small">पेमेंट की पुष्टि होने के बाद आपका 15 दिन का टाइमर सही तरीके से शुरू होगा।</p>
 </div>
-<p class="small">यह timer केवल आपके डिवाइस पर reminder है। यह request approval या processing time नहीं बताता। Request tracking के लिए सुरक्षित server/database की आवश्यकता होगी।</p>
+
 <button class="btn" onclick="location.reload()">NEW REQUEST</button>
 </section>
 
-<p class="small">Independent request portal. Not affiliated with Garena or Free Fire. Never share your password, OTP, or account login details.</p>
+<p class="small">Independent request portal. Not affiliated with Garena or Free Fire. Never share your password or OTP.</p>
 </div>
 
 <div class="loader" id="loader">
 <div class="spinner"></div>
 <h3 id="loaderText">Submitting Request...</h3>
-<p class="sub" id="loaderSub">Please wait</p>
+<p class="sub">Please wait</p>
 </div>
 
 <script>
-let userUID = "";
-let userReason = "";
+let userUID="";
+let userReason="";
 let timerInterval;
+
+const upload=document.getElementById("payment-screenshot");
+upload.addEventListener("change",()=>{
+  document.getElementById("fileName").textContent=
+    upload.files.length ? upload.files[0].name : "No file selected";
+});
 
 function showScreen(number){
   for(let i=1;i<=5;i++){
     document.getElementById("screen"+i).classList.add("hidden");
   }
   document.getElementById("screen"+number).classList.remove("hidden");
+}
+
+function selectReason(){
+  document.querySelectorAll(".option").forEach(el=>el.classList.remove("selected"));
+  const selected=document.querySelector('input[name="reason"]:checked');
+  if(selected){
+    selected.closest(".option").classList.add("selected");
+  }
 }
 
 function nextStep(step){
@@ -158,10 +189,11 @@ function nextStep(step){
     userUID=uid;
     showScreen(2);
   }
+
   if(step===2){
     const selected=document.querySelector('input[name="reason"]:checked');
     if(!selected){
-      alert("कृपया Hack या Glitch में से एक कारण चुनें।");
+      alert("कृपया Hack या Glitch में से एक चुनें।");
       return;
     }
     userReason=selected.value;
@@ -169,58 +201,75 @@ function nextStep(step){
     document.getElementById("reviewReason").textContent=userReason;
     showScreen(3);
   }
+
   if(step===3){
     showScreen(4);
   }
 }
 
 function submitRequest(){
-  const file=document.getElementById("payment-screenshot").files[0];
+  const file=upload.files[0];
+
+  if(!file){
+    alert("कृपया Payment Screenshot अपलोड करें।");
+    return;
+  }
+
+  if(!file.type.startsWith("image/")){
+    alert("कृपया सही image file अपलोड करें।");
+    return;
+  }
+
+  if(file.size>5*1024*1024){
+    alert("कृपया 5MB से छोटी image अपलोड करें।");
+    return;
+  }
 
   document.getElementById("loader").style.display="flex";
-  document.getElementById("loaderText").textContent="Submitting Request...";
-  document.getElementById("loaderSub").textContent="Please wait";
 
   setTimeout(()=>{
     const id="FFIR-"+Math.floor(100000+Math.random()*900000);
+
     document.getElementById("requestID").textContent=id;
     document.getElementById("finalUID").textContent=userUID;
     document.getElementById("finalReason").textContent=userReason;
-    document.getElementById("proofStatus").textContent=file?"Uploaded — Pending Review":"Not uploaded";
+    document.getElementById("proofStatus").textContent="Uploaded — Pending Review";
 
     document.getElementById("loader").style.display="none";
     showScreen(5);
-
-    try{
-      const audio=new Audio("https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3");
-      audio.volume=.7;
-      audio.play().catch(()=>{});
-    }catch(e){}
 
     try{
       if(typeof confetti==="function"){
         confetti({particleCount:70,spread:65,origin:{y:.65}});
       }
     }catch(e){}
-
-    startTimer();
-  },1200);
+  },1000);
 }
 
-function startTimer(){
-  let seconds=15*60;
-  const display=document.getElementById("timer");
+/* वास्तविक भुगतान पुष्टि मिलने पर ही सर्वर से 15 दिन का समय शुरू करें।
+   यह फ्रंटएंड डेमो अपने आप पेमेंट सत्यापित नहीं कर सकता। */
+function startVerifiedCountdown(verifiedAt){
+  const endTime=verifiedAt+(15*24*60*60*1000);
   clearInterval(timerInterval);
-  timerInterval=setInterval(()=>{
-    seconds--;
-    const m=String(Math.floor(seconds/60)).padStart(2,"0");
-    const s=String(seconds%60).padStart(2,"0");
-    display.textContent=m+":"+s;
-    if(seconds<=0){
+
+  function update(){
+    const remaining=endTime-Date.now();
+    if(remaining<=0){
       clearInterval(timerInterval);
-      display.textContent="15:00 complete";
+      document.getElementById("timer").textContent="TIME PERIOD COMPLETED";
+      return;
     }
-  },1000);
+    const days=Math.floor(remaining/86400000);
+    const hours=Math.floor((remaining%86400000)/3600000);
+    const minutes=Math.floor((remaining%3600000)/60000);
+    const seconds=Math.floor((remaining%60000)/1000);
+
+    document.getElementById("timer").textContent=
+      `${days}d ${String(hours).padStart(2,"0")}h ${String(minutes).padStart(2,"0")}m ${String(seconds).padStart(2,"0")}s`;
+  }
+
+  update();
+  timerInterval=setInterval(update,1000);
 }
 </script>
 </body>
