@@ -4,419 +4,592 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FF INDIA ID UNBAN REQUEST</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<title>FF India ID Unban Request</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
-body{background:#07090e;color:white;min-height:100vh;padding:20px;display:flex;align-items:center;flex-direction:column}
-body:before{content:"";position:fixed;top:-100px;left:50%;transform:translateX(-50%);width:350px;height:350px;background:radial-gradient(circle,rgba(0,204,255,.16),transparent 70%);pointer-events:none}
-.header{text-align:center;margin:20px 0 28px;position:relative}
-.header h1{font-size:1.65rem;font-weight:800;letter-spacing:1px}
-.header h1 span{color:#00ccff}
-.header p{font-size:.7rem;color:#8a99ad;letter-spacing:3px;margin-top:7px}
-.container{width:100%;max-width:420px;position:relative}
-.card{background:rgba(18,24,33,.92);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:24px;box-shadow:0 20px 40px #0009;margin-bottom:18px;animation:pageIn .35s ease}
-@keyframes pageIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
-h2{font-size:1.2rem;margin-bottom:8px}
-.sub{font-size:.8rem;color:#94a3b8;line-height:1.6;margin-bottom:20px}
-.step{display:flex;justify-content:space-between;color:#64748b;font-size:.65rem;font-weight:700;border-bottom:1px solid #ffffff16;padding-bottom:15px;margin-bottom:22px}
-.step span.active{color:#00ccff}
-.input{width:100%;padding:15px;background:#ffffff08;border:1px solid #ffffff20;border-radius:11px;color:white;margin-bottom:13px;outline:none;font-size:.9rem}
-.input:focus{border-color:#00ccff}
-.btn{width:100%;padding:15px;border:0;border-radius:11px;background:linear-gradient(135deg,#00ccff,#0088ff);color:#071019;font-size:.9rem;font-weight:800;cursor:pointer;margin-top:8px;transition:.2s}
-.btn:active{transform:scale(.98)}
-.option{display:flex;align-items:center;gap:13px;padding:17px;border:1px solid #ffffff20;border-radius:13px;margin:12px 0;cursor:pointer;transition:.25s;background:#ffffff05}
-.option:hover{border-color:#00ccff88;background:#00ccff0c}
-.option.selected{border-color:#00ccff;background:linear-gradient(120deg,#00ccff18,#0088ff0b);box-shadow:0 0 18px #00ccff16}
-.option input{accent-color:#00ccff;width:18px;height:18px}
-.option-icon{font-size:1.45rem}
-.option-text strong{display:block;font-size:.9rem}
-.option-text small{display:block;color:#8492a6;font-size:.7rem;margin-top:4px}
-.qr-section{background:white;width:190px;height:190px;margin:18px auto;padding:10px;border-radius:15px}
-.qr-section img{width:100%;height:100%;object-fit:cover;border-radius:8px}
-.file{width:100%;padding:13px;border:1px dashed #00ccff77;border-radius:10px;color:#00ccff;margin:12px 0;font-size:.78rem}
-.notice{background:#00ccff0c;border-left:3px solid #00ccff;padding:12px;border-radius:5px;font-size:.75rem;color:#cbd5e1;line-height:1.6;margin:15px 0}
-.status{padding:13px;border-radius:10px;background:#f59e0b18;color:#fbbf24;font-weight:800;font-size:.85rem;text-align:center;margin:15px 0}
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:#07111f;
+  color:#fff;
+  min-height:100vh;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:100%;
+  max-width:480px;
+  background:#0d1b2c;
+  border:1px solid #1c3852;
+  border-radius:22px;
+  padding:25px 20px;
+  box-shadow:0 15px 50px #0008;
+}
+
+header{text-align:center;margin-bottom:25px}
+
+.logo{
+  font-size:27px;
+  font-weight:800;
+  color:#26d9f5;
+  letter-spacing:1px;
+}
+
+.subtitle{
+  font-size:11px;
+  color:#8faabe;
+  letter-spacing:2px;
+  margin-top:5px;
+}
+
+.progress{
+  display:flex;
+  gap:6px;
+  margin-bottom:25px;
+}
+
+.progress span{
+  height:4px;
+  flex:1;
+  border-radius:10px;
+  background:#263c50;
+}
+
+.progress span.active{background:#20d9f5}
+
+.screen{display:none;animation:pageIn .35s ease}
+.screen.active{display:block}
+
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h2{
+  font-size:21px;
+  margin-bottom:10px;
+}
+
+.description{
+  color:#9bb0c2;
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+label{
+  display:block;
+  font-size:12px;
+  color:#b9cbd9;
+  margin-bottom:8px;
+}
+
+input,button{
+  font-family:inherit;
+}
+
+input[type="text"]{
+  width:100%;
+  padding:15px;
+  border-radius:11px;
+  border:1px solid #29465f;
+  background:#081522;
+  color:#fff;
+  outline:none;
+  font-size:15px;
+}
+
+input:focus{border-color:#20d9f5}
+
+.btn{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(110deg,#13c9e9,#1685ff);
+  color:#031522;
+  font-weight:800;
+  font-size:14px;
+  cursor:pointer;
+  margin-top:17px;
+}
+
+.btn.secondary{
+  background:#1a3045;
+  color:#fff;
+  border:1px solid #31516b;
+}
+
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+.reason-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.reason{
+  padding:22px 10px;
+  border:1px solid #29465f;
+  border-radius:13px;
+  text-align:center;
+  cursor:pointer;
+  background:#10243a;
+  font-weight:700;
+  transition:.2s;
+}
+
+.reason.selected{
+  border-color:#20d9f5;
+  background:#12354a;
+  color:#38e5ff;
+}
+
+.info{
+  background:#10283b;
+  border:1px solid #20506a;
+  border-radius:12px;
+  padding:15px;
+  font-size:13px;
+  line-height:1.7;
+  color:#c5dce9;
+  margin:15px 0;
+}
+
+.amount{
+  font-size:32px;
+  font-weight:800;
+  color:#35e4ff;
+  text-align:center;
+  margin:14px 0;
+}
+
+.qr-box{
+  background:#fff;
+  border-radius:14px;
+  padding:12px;
+  width:230px;
+  max-width:100%;
+  margin:15px auto;
+}
+
+.qr-box img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.upload{
+  display:block;
+  padding:15px;
+  border:1px dashed #3b7795;
+  border-radius:12px;
+  text-align:center;
+  color:#bdefff;
+  margin-top:15px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.upload input{display:none}
+
+.status{
+  border:1px solid #a77a2b;
+  background:#342a16;
+  color:#ffd77b;
+  padding:14px;
+  text-align:center;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:700;
+  margin:15px 0;
+}
+
+.countdown{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin:15px 0;
+}
+
+.timebox{
+  background:#10243a;
+  padding:12px 3px;
+  border-radius:10px;
+  text-align:center;
+}
+
+.timebox strong{
+  display:block;
+  font-size:20px;
+  color:#35e4ff;
+}
+
+.timebox small{
+  font-size:9px;
+  color:#91a9bc;
+}
+
+.small{
+  font-size:11px;
+  color:#8198aa;
+  line-height:1.6;
+  text-align:center;
+  margin-top:14px;
+}
+
+.success-icon{
+  width:70px;
+  height:70px;
+  margin:0 auto 18px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#123c39;
+  border:2px solid #35e4a1;
+  color:#35e4a1;
+  font-size:35px;
+}
+
 .hidden{display:none!important}
-.loader{position:fixed;inset:0;background:#07090ef5;z-index:10;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center}
-.spinner{width:55px;height:55px;border:3px solid #00ccff22;border-top-color:#00ccff;border-radius:50%;animation:spin .8s linear infinite;margin-bottom:20px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.success-icon{width:70px;height:70px;border:2px solid #10b981;background:#10b98120;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:#10b981;font-size:2rem}
-.info{width:100%;border-collapse:collapse;margin:15px 0;font-size:.8rem}
-.info td{padding:12px;border-bottom:1px solid #ffffff12}
-.info td:first-child{color:#94a3b8}
-.info td:last-child{text-align:right;word-break:break-all;font-weight:700}
-.countdown-card{background:linear-gradient(135deg,#102333,#101827);border:1px solid rgba(0,204,255,.35);border-radius:18px;padding:20px 14px;margin-top:18px;text-align:center;box-shadow:0 0 25px rgba(0,204,255,.10)}
-.countdown-heading{color:#00ccff;font-size:.75rem;font-weight:800;letter-spacing:2px;margin-bottom:15px}
-.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.countdown-unit{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:12px 3px;border-radius:10px}
-.countdown-unit strong{display:block;color:#fff;font-size:1.25rem;font-family:monospace}
-.countdown-unit span{color:#8a99ad;font-size:.57rem;font-weight:700;letter-spacing:1px}
-.countdown-caption{color:#10b981;font-size:.7rem;font-weight:700;margin-top:14px}
-.small{font-size:.68rem;color:#64748b;text-align:center;line-height:1.6;margin-top:18px}
-.back{background:transparent;color:#94a3b8;border:0;cursor:pointer;margin-bottom:18px}
 </style>
 </head>
 
 <body>
 
-<div class="header">
-<h1>FF <span>INDIA</span></h1>
-<p>ID UNBAN REQUEST PORTAL</p>
-</div>
-
 <div class="container">
 
-<!-- PAGE 1: UID -->
-<section class="card" id="screen1">
-<div class="step">
-<span class="active">01 UID</span>
-<span>02 REASON</span>
-<span>03 REVIEW</span>
+<header>
+  <div class="logo">FF INDIA</div>
+  <div class="subtitle">ID UNBAN REQUEST PORTAL</div>
+</header>
+
+<div class="progress" id="progress">
+  <span class="active"></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
 </div>
-<h2>Enter Free Fire UID</h2>
-<p class="sub">अपनी Free Fire ID का UID दर्ज करें।</p>
-<input class="input" id="uid" type="text" inputmode="numeric" maxlength="20" placeholder="Enter Free Fire UID">
-<button class="btn" onclick="nextStep(1)">CONTINUE →</button>
+
+<!-- PAGE 1 -->
+<section class="screen active" id="screen1">
+  <h2>Enter Your Free Fire UID</h2>
+  <p class="description">अपनी Free Fire ID का UID दर्ज करें और आगे बढ़ें।</p>
+
+  <label>FREE FIRE UID</label>
+  <input type="text" id="uid" placeholder="Enter your UID" maxlength="20">
+
+  <button class="btn" onclick="nextStep(2)">CONTINUE →</button>
 </section>
 
-<!-- PAGE 2: REASON -->
-<section class="card hidden" id="screen2">
-<button class="back" onclick="showScreen(1)">← Back</button>
-<div class="step">
-<span class="active">01 UID</span>
-<span class="active">02 REASON</span>
-<span>03 REVIEW</span>
-</div>
-<h2>Select Request Reason</h2>
-<p class="sub">अपनी समस्या के अनुसार एक विकल्प चुनें।</p>
+<!-- PAGE 2 -->
+<section class="screen" id="screen2">
+  <h2>Select Your Ban Reason</h2>
+  <p class="description">अपनी ID से जुड़ी समस्या का सही विकल्प चुनें।</p>
 
-<label class="option" id="hackOption">
-<input type="radio" name="reason" value="Hack" onchange="selectReason()">
-<span class="option-icon">🛡️</span>
-<span class="option-text">
-<strong>Hack Related</strong>
-<small>Account restriction related to hacking activity</small>
-</span>
-</label>
+  <div class="reason-grid">
+    <div class="reason" onclick="selectReason('Hack',this)">⚠️<br><br>HACK</div>
+    <div class="reason" onclick="selectReason('Glitch',this)">⚡<br><br>GLITCH</div>
+  </div>
 
-<label class="option" id="glitchOption">
-<input type="radio" name="reason" value="Glitch" onchange="selectReason()">
-<span class="option-icon">⚡</span>
-<span class="option-text">
-<strong>Glitch / Technical Issue</strong>
-<small>Technical issue or unexpected account restriction</small>
-</span>
-</label>
-
-<button class="btn" onclick="nextStep(2)">CONTINUE →</button>
+  <button class="btn" onclick="nextStep(3)">CONTINUE →</button>
+  <button class="btn secondary" onclick="nextStep(1)">BACK</button>
 </section>
 
-<!-- PAGE 3: REVIEW -->
-<section class="card hidden" id="screen3">
-<button class="back" onclick="showScreen(2)">← Back</button>
-<div class="step">
-<span class="active">01 UID</span>
-<span class="active">02 REASON</span>
-<span class="active">03 REVIEW</span>
-</div>
-<h2>Review Your Request</h2>
-<p class="sub">अपनी जानकारी एक बार जाँच लें।</p>
+<!-- PAGE 3 -->
+<section class="screen" id="screen3">
+  <h2>Request Confirmation</h2>
+  <p class="description">आगे बढ़ने से पहले अपनी जानकारी और फीस ध्यान से देखें।</p>
 
-<table class="info">
-<tr><td>Free Fire UID</td><td id="reviewUID">-</td></tr>
-<tr><td>Reason</td><td id="reviewReason">-</td></tr>
-</table>
+  <div class="info">
+    <p><b>Free Fire UID:</b> <span id="reviewUid"></span></p>
+    <p><b>Selected Reason:</b> <span id="reviewReason"></span></p>
+    <p><b>Service Fee:</b> ₹499</p>
+  </div>
 
-<div class="notice">
-आपकी रिक्वेस्ट सबमिट होने के बाद उसकी समीक्षा की जाएगी। पेमेंट की पुष्टि के बाद प्रक्रिया शुरू होगी। 15 दिनों के भीतर अपडेट मिलने की अपेक्षा है। अनबैन का अंतिम निर्णय Garena के अधिकार में है।
-</div>
-<button class="btn" onclick="nextStep(3)">CONTINUE →</button>
+  <div class="amount">₹499</div>
+
+  <div class="info">
+    <b>Important Information</b><br>
+    यह एक स्वतंत्र सहायता/रिक्वेस्ट सेवा है। इसका Garena या Free Fire से कोई आधिकारिक संबंध नहीं है। ₹499 फीस देने से ID Unban होने की गारंटी नहीं मिलती। अंतिम निर्णय Garena का होगा। आगे बढ़ने से पहले इन शर्तों को समझ लें।
+  </div>
+
+  <label style="display:flex;align-items:flex-start;gap:9px">
+    <input type="checkbox" id="confirmCheck" style="margin-top:3px">
+    <span>मैंने फीस और सभी शर्तें पढ़ ली हैं और समझ ली हैं।</span>
+  </label>
+
+  <button class="btn" onclick="confirmAndContinue()">OK, CONTINUE →</button>
+  <button class="btn secondary" onclick="nextStep(2)">BACK</button>
 </section>
 
-<!-- PAGE 4: QR AND SCREENSHOT -->
-<section class="card hidden" id="screen4">
-<button class="back" onclick="showScreen(3)">← Back</button>
-<h2>Payment Proof Upload</h2>
-<p class="sub">पेमेंट करने के बाद उसका स्क्रीनशॉट अपलोड करें।</p>
+<!-- PAGE 4 -->
+<section class="screen" id="screen4">
+  <h2>Payment Details</h2>
+  <p class="description">नीचे दी गई फीस और पेमेंट जानकारी ध्यान से देखें।</p>
 
-<div class="qr-section">
-<img src="qr.jpg.jpeg" id="qr-img" alt="UPI QR Code">
-</div>
+  <div class="info" style="text-align:center">
+    <b>PAYMENT AMOUNT</b>
+    <div class="amount">₹499</div>
+    कृपया पेमेंट करने से पहले QR और प्राप्तकर्ता की जानकारी स्वयं जाँच लें।
+  </div>
 
-<p class="sub" style="text-align:center;margin-bottom:8px">Upload Payment Screenshot *</p>
-<input type="file" id="payment-screenshot" class="file" accept="image/*" required>
-<p id="fileName" class="sub" style="margin:0 0 10px;text-align:center">No file selected</p>
+  <div class="qr-box">
+    <img src="qr.jpg.jpeg" id="qr-img" alt="UPI QR Code">
+  </div>
 
-<div class="notice">
-स्क्रीनशॉट जमा होने के बाद पेमेंट की वास्तविक पुष्टि की जाएगी। केवल स्क्रीनशॉट अपलोड करने से पेमेंट Verified नहीं माना जाएगा।
-</div>
-<button class="btn" onclick="submitRequest()">SUBMIT REQUEST</button>
+  <label class="upload">
+    📎 Upload Payment Screenshot
+    <input type="file" id="paymentFile" accept="image/*" onchange="showFileName(this)">
+  </label>
+
+  <p class="small" id="fileName">No file selected</p>
+
+  <button class="btn" onclick="submitRequest()">SUBMIT REQUEST →</button>
+  <button class="btn secondary" onclick="nextStep(3)">BACK</button>
+
+  <p class="small">स्क्रीनशॉट अपलोड होना पेमेंट की पुष्टि नहीं है। पेमेंट की पुष्टि अलग से करनी होगी।</p>
 </section>
 
-<!-- PAGE 5: TRACKING -->
-<section class="card hidden" id="screen5">
-<div class="success-icon">✓</div>
-<h2 style="text-align:center">Request Submitted</h2>
-<p class="sub" style="text-align:center">आपकी रिक्वेस्ट सफलतापूर्वक जमा हो गई है।</p>
+<!-- PAGE 5 -->
+<section class="screen" id="screen5">
+  <div class="success-icon">✓</div>
+  <h2 style="text-align:center">Request Submitted</h2>
+  <p class="description" style="text-align:center">
+    आपकी रिक्वेस्ट इस डिवाइस पर सबमिट हो गई है।
+  </p>
 
-<div class="status">PAYMENT: PENDING VERIFICATION</div>
+  <div class="info">
+    <b>Request ID:</b>
+    <p id="requestId" style="color:#35e4ff;margin-top:5px"></p>
+    <p style="margin-top:8px"><b>UID:</b> <span id="finalUid"></span></p>
+    <p><b>Reason:</b> <span id="finalReason"></span></p>
+  </div>
 
-<table class="info">
-<tr><td>Request ID</td><td id="requestID">-</td></tr>
-<tr><td>UID</td><td id="finalUID">-</td></tr>
-<tr><td>Reason</td><td id="finalReason">-</td></tr>
-<tr><td>Payment Proof</td><td id="proofStatus">Uploaded</td></tr>
-</table>
+  <div class="countdown" id="countdown">
+    <div class="timebox"><strong id="sec">05</strong><small>SECONDS</small></div>
+    <div class="timebox"><strong>00</strong><small>MINUTES</small></div>
+    <div class="timebox"><strong>00</strong><small>HOURS</small></div>
+    <div class="timebox"><strong>00</strong><small>DAYS</small></div>
+  </div>
 
-<div class="notice">
-पेमेंट की पुष्टि होने के बाद आपकी रिक्वेस्ट की प्रक्रिया शुरू होगी। 15 दिनों के भीतर अपडेट मिलने की अपेक्षा है।
-</div>
+  <div class="status" id="waitingStatus">
+    WAITING FOR PAYMENT CONFIRMATION
+  </div>
 
-<div class="countdown-card">
-<div class="countdown-heading">15 DAYS COUNTDOWN</div>
-<div class="countdown-grid">
-<div class="countdown-unit">
-<strong id="cd-days">15</strong>
-<span>DAYS</span>
-</div>
-<div class="countdown-unit">
-<strong id="cd-hours">00</strong>
-<span>HOURS</span>
-</div>
-<div class="countdown-unit">
-<strong id="cd-minutes">00</strong>
-<span>MINUTES</span>
-</div>
-<div class="countdown-unit">
-<strong id="cd-seconds">00</strong>
-<span>SECONDS</span>
-</div>
-</div>
-<div class="countdown-caption" id="countdown-status">
-WAITING FOR PAYMENT CONFIRMATION
-</div>
-</div>
-
-<p class="small">पेमेंट की पुष्टि होने के बाद आपका 15 दिन का टाइमर शुरू होगा। यह समय-सीमा अपडेट के लिए है, अनबैन की गारंटी नहीं।</p>
-<button class="btn" onclick="location.reload()">NEW REQUEST</button>
+  <p class="small">
+    पेमेंट की पुष्टि होने तक रिक्वेस्ट Pending रहेगी। 15 दिन केवल अनुमानित समीक्षा अवधि है, इसकी गारंटी नहीं है। इस पेज का स्टेटस सर्वर से सत्यापित नहीं होता।
+  </p>
 </section>
 
-<p class="small">
-Independent request portal. Not affiliated with Garena or Free Fire. Never share your password or OTP.
-</p>
-</div>
-
-<div class="loader" id="loader">
-<div class="spinner"></div>
-<h3 id="loaderText">Submitting Request...</h3>
-<p class="sub">Please wait</p>
 </div>
 
 <script>
-let userUID="";
-let userReason="";
-let timerInterval;
+let selectedReason = "";
+let selectedFile = null;
+let countdownTimer = null;
 
-/* PAGE TRANSITION WHOOSH SOUND */
+/* CLICK SOUND */
 let audioContext;
 
 function playWhoosh(){
   try{
-    if(!audioContext){
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    }
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
 
     if(audioContext.state === "suspended"){
       audioContext.resume();
     }
 
-    const oscillator=audioContext.createOscillator();
-    const gain=audioContext.createGain();
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
 
-    oscillator.type="sine";
-    oscillator.frequency.setValueAtTime(500,audioContext.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(100,audioContext.currentTime+.22);
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(500,audioContext.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(120,audioContext.currentTime + 0.16);
 
-    gain.gain.setValueAtTime(.0001,audioContext.currentTime);
-    gain.gain.linearRampToValueAtTime(.12,audioContext.currentTime+.04);
-    gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.25);
+    gain.gain.setValueAtTime(0.001,audioContext.currentTime);
+    gain.gain.linearRampToValueAtTime(0.12,audioContext.currentTime + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime + 0.18);
 
-    oscillator.connect(gain);
+    osc.connect(gain);
     gain.connect(audioContext.destination);
 
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime+.26);
-  }catch(error){}
+    osc.start();
+    osc.stop(audioContext.currentTime + 0.19);
+  }catch(e){}
 }
 
-/* FINAL SUCCESS SOUND */
+/* SUCCESS SOUND */
 function playSuccessSound(){
-  const audio=new Audio("https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3");
-  audio.volume=.8;
-  audio.play().catch(()=>{});
+  try{
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+
+    if(audioContext.state === "suspended"){
+      audioContext.resume();
+    }
+
+    const notes = [523,659,784,1046];
+
+    notes.forEach((frequency,index)=>{
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      osc.type = "sine";
+      osc.frequency.value = frequency;
+
+      const start = audioContext.currentTime + index * 0.13;
+
+      gain.gain.setValueAtTime(0.001,start);
+      gain.gain.linearRampToValueAtTime(0.12,start + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001,start + 0.25);
+
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+
+      osc.start(start);
+      osc.stop(start + 0.27);
+    });
+  }catch(e){}
 }
 
-/* PAGE NAVIGATION */
-function showScreen(number){
-  playWhoosh();
-
-  for(let i=1;i<=5;i++){
-    document.getElementById("screen"+i).classList.add("hidden");
+/* SOUND ON CLICKS */
+document.addEventListener("click",function(event){
+  if(event.target.closest("button,.reason,.upload")){
+    playWhoosh();
   }
-
-  const page=document.getElementById("screen"+number);
-  page.classList.remove("hidden");
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-/* REASON SELECTION */
-function selectReason(){
-  document.querySelectorAll(".option").forEach(el=>el.classList.remove("selected"));
-
-  const selected=document.querySelector('input[name="reason"]:checked');
-
-  if(selected){
-    selected.closest(".option").classList.add("selected");
-  }
-}
-
-/* FILE NAME */
-const upload=document.getElementById("payment-screenshot");
-
-upload.addEventListener("change",()=>{
-  document.getElementById("fileName").textContent=
-    upload.files.length ? upload.files[0].name : "No file selected";
 });
 
-/* NEXT PAGE */
-function nextStep(step){
-  if(step===1){
-    const uid=document.getElementById("uid").value.trim();
+function showScreen(number){
+  document.querySelectorAll(".screen").forEach(screen=>{
+    screen.classList.remove("active");
+  });
 
-    if(!/^[0-9]{5,20}$/.test(uid)){
-      alert("कृपया सही UID दर्ज करें।");
+  document.getElementById("screen"+number).classList.add("active");
+
+  document.querySelectorAll(".progress span").forEach((item,index)=>{
+    item.classList.toggle("active",index < number);
+  });
+}
+
+function nextStep(number){
+  if(number === 2){
+    const uid = document.getElementById("uid").value.trim();
+
+    if(!uid){
+      alert("Please enter your Free Fire UID.");
+      return;
+    }
+  }
+
+  if(number === 3){
+    if(!selectedReason){
+      alert("Please select Hack or Glitch.");
       return;
     }
 
-    userUID=uid;
-    showScreen(2);
+    document.getElementById("reviewUid").textContent =
+      document.getElementById("uid").value.trim();
+
+    document.getElementById("reviewReason").textContent = selectedReason;
   }
 
-  if(step===2){
-    const selected=document.querySelector('input[name="reason"]:checked');
+  showScreen(number);
+}
 
-    if(!selected){
-      alert("कृपया Hack या Glitch में से एक चुनें।");
-      return;
-    }
+function selectReason(reason,element){
+  selectedReason = reason;
 
-    userReason=selected.value;
+  document.querySelectorAll(".reason").forEach(item=>{
+    item.classList.remove("selected");
+  });
 
-    document.getElementById("reviewUID").textContent=userUID;
-    document.getElementById("reviewReason").textContent=userReason;
+  element.classList.add("selected");
+}
 
-    showScreen(3);
+function confirmAndContinue(){
+  if(!document.getElementById("confirmCheck").checked){
+    alert("Please read and accept the confirmation first.");
+    return;
   }
 
-  if(step===3){
-    showScreen(4);
+  showScreen(4);
+}
+
+function showFileName(input){
+  selectedFile = input.files[0] || null;
+
+  if(selectedFile){
+    document.getElementById("fileName").textContent =
+      selectedFile.name;
+  }else{
+    document.getElementById("fileName").textContent =
+      "No file selected";
   }
 }
 
-/* SUBMIT REQUEST */
 function submitRequest(){
-  const file=upload.files[0];
-
-  if(!file){
-    alert("कृपया Payment Screenshot अपलोड करें।");
+  if(!selectedFile){
+    alert("Please upload your payment screenshot.");
     return;
   }
 
-  if(!file.type.startsWith("image/")){
-    alert("कृपया सही image file अपलोड करें।");
+  if(!selectedFile.type.startsWith("image/")){
+    alert("Please select an image file.");
     return;
   }
 
-  if(file.size>5*1024*1024){
-    alert("कृपया 5MB से छोटी image अपलोड करें।");
+  if(selectedFile.size > 5 * 1024 * 1024){
+    alert("Image size must be under 5 MB.");
     return;
   }
 
-  document.getElementById("loader").style.display="flex";
-  document.getElementById("loaderText").textContent="Submitting Request...";
+  playSuccessSound();
 
-  setTimeout(()=>{
-    const id="FFIR-"+Math.floor(100000+Math.random()*900000);
+  const id = "FFIR-" + Math.random().toString(36).substring(2,9).toUpperCase();
 
-    document.getElementById("requestID").textContent=id;
-    document.getElementById("finalUID").textContent=userUID;
-    document.getElementById("finalReason").textContent=userReason;
-    document.getElementById("proofStatus").textContent="Uploaded — Pending Review";
+  document.getElementById("requestId").textContent = id;
+  document.getElementById("finalUid").textContent =
+    document.getElementById("uid").value.trim();
 
-    document.getElementById("loader").style.display="none";
+  document.getElementById("finalReason").textContent = selectedReason;
 
-    showScreen(5);
-
-    /* Final sound and confetti on request submission */
-    playSuccessSound();
-
-    try{
-      if(typeof confetti==="function"){
-        confetti({
-          particleCount:80,
-          spread:70,
-          origin:{y:.6}
-        });
-      }
-    }catch(error){}
-  },1000);
+  showScreen(5);
+  startFiveSecondTimer();
 }
 
-/* 15-DAY COUNTDOWN
-   Only start this after the backend confirms payment.
-   Pass the server-confirmed timestamp in milliseconds.
-*/
-function startVerifiedCountdown(verifiedAt){
-  const endTime=verifiedAt+(15*24*60*60*1000);
+/* 5 SECOND TIMER, THEN STOP */
+function startFiveSecondTimer(){
+  let seconds = 5;
 
-  clearInterval(timerInterval);
+  document.getElementById("sec").textContent = "05";
+  document.getElementById("waitingStatus").textContent =
+    "PROCESSING REQUEST...";
 
-  document.getElementById("countdown-status").textContent="COUNTDOWN ACTIVE";
+  if(countdownTimer) clearInterval(countdownTimer);
 
-  function update(){
-    const remaining=endTime-Date.now();
+  countdownTimer = setInterval(()=>{
+    seconds--;
 
-    if(remaining<=0){
-      clearInterval(timerInterval);
+    document.getElementById("sec").textContent =
+      String(Math.max(seconds,0)).padStart(2,"0");
 
-      document.getElementById("cd-days").textContent="00";
-      document.getElementById("cd-hours").textContent="00";
-      document.getElementById("cd-minutes").textContent="00";
-      document.getElementById("cd-seconds").textContent="00";
+    if(seconds <= 0){
+      clearInterval(countdownTimer);
+      countdownTimer = null;
 
-      document.getElementById("countdown-status").textContent="15 DAY PERIOD COMPLETED";
-      return;
+      document.getElementById("countdown").classList.add("hidden");
+
+      document.getElementById("waitingStatus").textContent =
+        "WAITING FOR PAYMENT CONFIRMATION";
     }
-
-    document.getElementById("cd-days").textContent=
-      String(Math.floor(remaining/86400000)).padStart(2,"0");
-
-    document.getElementById("cd-hours").textContent=
-      String(Math.floor((remaining%86400000)/3600000)).padStart(2,"0");
-
-    document.getElementById("cd-minutes").textContent=
-      String(Math.floor((remaining%3600000)/60000)).padStart(2,"0");
-
-    document.getElementById("cd-seconds").textContent=
-      String(Math.floor((remaining%60000)/1000)).padStart(2,"0");
-  }
-
-  update();
-  timerInterval=setInterval(update,1000);
+  },1000);
 }
 </script>
 
